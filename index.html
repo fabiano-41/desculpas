@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para a Steffany</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0b18;--bg2:#3a1230;--rose:#ff5d8f;--petal:#ffb3c7;--gold:#f3d9a4;--text:#fbe9ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 70%);color:var(--text);font-family:'Nunito',system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+.fall{position:absolute;top:-40px;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+main{position:relative;z-index:2;width:min(560px,92vw);padding:24px}
+.screen{display:none;animation:in 1s ease both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.heart{font-size:110px;line-height:1;background:none;border:0;cursor:pointer;animation:beat 1.3s infinite;filter:drop-shadow(0 0 28px var(--rose))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.name{font-family:'Great Vibes',cursive;font-size:clamp(64px,18vw,110px);color:var(--petal);margin:0;line-height:1.1;text-shadow:0 0 30px rgba(255,93,143,.55)}
+.name span{display:inline-block;opacity:0;transform:translateY(24px) rotate(-6deg);animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.hint{opacity:.7;margin-top:12px;font-size:15px}
+.letter{font-family:'Fraunces',Georgia,serif;font-size:clamp(19px,4.8vw,24px);line-height:1.6;min-height:11em;margin:0 0 28px;text-align:left;border-left:3px solid var(--rose);padding-left:18px}
+.letter::after{content:'';display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.q{font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,8vw,46px);margin:0 0 30px;font-weight:600}
+.btns{position:relative;height:120px;display:flex;justify-content:center;align-items:flex-start;gap:20px}
+button.act{font:600 18px 'Nunito',sans-serif;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;color:#fff;transition:transform .2s}
+#sim{background:linear-gradient(135deg,var(--rose),#ff8a5d);box-shadow:0 0 26px rgba(255,93,143,.6);transform-origin:center}
+#nao{background:#4a2a45;color:var(--text)}
+#nao.run{position:fixed;z-index:5;transition:left .25s,top .25s}
+.next{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:10px 24px;font:600 16px 'Nunito';cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+.next.show{opacity:1;pointer-events:auto}
+.final{font-family:'Fraunces',Georgia,serif;font-size:clamp(20px,5vw,26px);line-height:1.6;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.heart,.letter::after{animation:none}.fall{display:none}}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<main>
+  <section class="screen on" id="s1">
+    <button class="heart" id="heart" aria-label="Abrir">💗</button>
+    <p class="hint">Steffany, toque no coração…</p>
+  </section>
+
+  <section class="screen" id="s2">
+    <h1 class="name" id="nm" aria-label="Steffany"></h1>
+    <p class="letter" id="txt"></p>
+    <button class="next" id="nx">Continuar</button>
+  </section>
+
+  <section class="screen" id="s3">
+    <h2 class="q">Você me perdoa?</h2>
+    <div class="btns">
+      <button class="act" id="sim">Sim 💖</button>
+      <button class="act" id="nao">Não</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div style="font-size:90px;animation:beat 1.3s infinite">🥹💞</div>
+    <h2 class="name" style="font-size:clamp(54px,15vw,90px)">Obrigado, amor</h2>
+    <p class="final">Prometo cuidar melhor de você, de nós e de cada detalhe. Te amo, Steffany.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var fx=document.getElementById('fx');
+  var $=function(id){return document.getElementById(id)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+    $(id).classList.add('on');
+  }
+
+  function drop(chars,n,dur){
+    if(reduce)return;
+    for(var i=0;i<n;i++){
+      var e=document.createElement('span');
+      e.className='fall';
+      e.textContent=chars[Math.floor(Math.random()*chars.length)];
+      e.style.left=Math.random()*100+'vw';
+      e.style.fontSize=(14+Math.random()*26)+'px';
+      e.style.animationDuration=(dur+Math.random()*dur)+'s';
+      e.style.animationDelay=(Math.random()*dur)+'s';
+      e.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      e.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      fx.appendChild(e);
+      setTimeout(function(el){el.remove()},(dur*2+dur)*1000+500,e);
+    }
+  }
+
+  function rain(){drop(['🌸','💗','🌹','✨'],8,7)}
+  rain();
+  var loop=setInterval(rain,6000);
+
+  // Tela 1 -> 2
+  $('heart').onclick=function(){
+    show('s2');
+    drop(['💗','💖','💕'],30,3);
+    var name='Steffany',h=$('nm');
+    for(var i=0;i<name.length;i++){
+      var sp=document.createElement('span');
+      sp.textContent=name[i];
+      sp.style.animationDelay=(0.15*i)+'s';
+      h.appendChild(sp);
+    }
+    setTimeout(type,1400);
+  };
+
+  var msg="Eu errei com você. Não vou inventar desculpas, porque você merece a verdade: eu fui egoísta e te magoei. Ver você triste é a pior parte disso tudo. Você é a pessoa que torna meus dias melhores, e eu quero ser melhor pra você. Me desculpa de coração.";
+
+  function type(){
+    var el=$('txt'),i=0;
+    el.firstChild&&el.removeChild(el.firstChild);
+    var t=document.createTextNode('');
+    el.insertBefore(t,el.firstChild);
+    var iv=setInterval(function(){
+      t.nodeValue=msg.slice(0,++i);
+      if(i>=msg.length){clearInterval(iv);$('nx').classList.add('show')}
+    },reduce?1:42);
+  }
+
+  $('nx').onclick=function(){show('s3')};
+
+  // Botão "Não" foge, "Sim" cresce
+  var nao=$('nao'),sim=$('sim'),tries=0;
+  function fugir(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    tries++;
+    nao.classList.add('run');
+    var w=innerWidth-nao.offsetWidth-20,hgt=innerHeight-nao.offsetHeight-20;
+    nao.style.left=Math.max(10,Math.random()*w)+'px';
+    nao.style.top=Math.max(10,Math.random()*hgt)+'px';
+    sim.style.transform='scale('+Math.min(1+tries*0.15,2.2)+')';
+    if(tries>3)nao.textContent='Nem tenta 😅';
+    if(tries>7)nao.textContent='Clica no Sim 🥺';
+  }
+  nao.addEventListener('mouseenter',fugir);
+  nao.addEventListener('touchstart',fugir,{passive:false});
+  nao.addEventListener('click',fugir);
+
+  sim.onclick=function(){
+    show('s4');
+    clearInterval(loop);
+    drop(['💖','💘','🌹','🎉','💞','✨'],70,3);
+    setInterval(function(){drop(['💖','🌹','💞'],10,3)},4000);
+  };
+})();
+</script>
+</body>
+</html>
